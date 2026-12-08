@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>공학용 계산기</title>
+<meta name="theme-color" content="#0f1419">
+<meta name="description" content="삼각함수, 로그, 지수, 순열·조합, 메모리와 계산 기록을 갖춘 오프라인 공학용 계산기">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공학용 계산기">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="calc">
+  <header class="bar">
+    <button id="mode" class="pill" type="button" aria-label="각도 단위 전환">DEG</button>
+    <span id="memInd" class="pill ghost" hidden>M</span>
+    <span class="spacer"></span>
+    <button id="install" class="pill" type="button" hidden>설치</button>
+    <button id="histBtn" class="pill" type="button" aria-label="계산 기록 열기">기록</button>
+  </header>
+
+  <section class="display" aria-live="polite">
+    <div id="expr" class="expr" aria-label="수식"></div>
+    <div id="out" class="out" role="button" tabindex="0" aria-label="결과 (누르면 복사)">0</div>
+  </section>
+
+  <section id="keys" class="keys" aria-label="계산기 키패드"></section>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<div id="histWrap" class="hist-wrap" hidden>
+  <div class="backdrop" id="histBackdrop"></div>
+  <aside class="sheet" role="dialog" aria-label="계산 기록">
+    <div class="sheet-head">
+      <b>계산 기록</b>
+      <span class="spacer"></span>
+      <button id="histClear" class="pill" type="button">전체 삭제</button>
+      <button id="histClose" class="pill" type="button">닫기</button>
+    </div>
+    <ul id="histList" class="hist-list"></ul>
+  </aside>
+</div>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
